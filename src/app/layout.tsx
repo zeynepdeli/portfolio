@@ -12,6 +12,7 @@ import {
   PERSON_JSON_LD,
   SITE_DESCRIPTION,
   SITE_TITLE,
+  SEARCH_VISIBLE,
   SITE_URL,
   WEBSITE_JSON_LD,
 } from "./seo";
@@ -68,17 +69,19 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots: SEARCH_VISIBLE
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : { index: false, follow: false, googleBot: { index: false, follow: false } },
   formatDetection: { telephone: false },
 };
 
