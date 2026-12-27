@@ -9,6 +9,10 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://zeynepdeli.com"
 ).replace(/\/$/, "");
 
+/** ARAMADA GÖRÜNÜRLÜK — site hazır olunca true yap (tek satır):
+ *  false iken her sayfa "noindex" taşır, Google siteyi sonuçlardan çıkarır */
+export const SEARCH_VISIBLE = false;
+
 export const NAME = "Zeynep Deli";
 /** aramada Türkçe karakterli ve karaktersiz yazılış ikisi de bulunsun */
 export const NAME_TR = "Zeynep DELİ";
